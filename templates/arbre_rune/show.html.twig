@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ArbreRune{% endblock %}
+
+{% block body %}
+    <h1>ArbreRune</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ arbre_rune.id }}</td>
+            </tr>
+            <tr>
+                <th>NomArbre</th>
+                <td>{{ arbre_rune.NomArbre }}</td>
+            </tr>
+            <tr>
+                <th>LienImage</th>
+                <td>{{ arbre_rune.LienImage }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_arbre_rune_index') }}">back to list</a>
+
+    <a href="{{ path('app_arbre_rune_edit', {'id': arbre_rune.id}) }}">edit</a>
+
+    {{ include('arbre_rune/_delete_form.html.twig') }}
+{% endblock %}

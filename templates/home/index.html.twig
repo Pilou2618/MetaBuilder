@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Meta-Builder{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .page-header { margin-bottom: 40px; }
+        .page-header h1 { color: var(--gold); margin: 0 0 10px 0; text-transform: uppercase; }
+        .page-header p { color: #8b979f; margin: 0; }
+
+        .build-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Carte de Build adaptée à ton MCD */
+        .mcd-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            border-top: 4px solid var(--cyan);
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .mcd-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(10, 200, 185, 0.1); }
+
+        .card-header { display: flex; justify-content: space-between; border-bottom: 1px solid #1e282d; padding-bottom: 15px; margin-bottom: 15px; }
+        .champion-info h2 { margin: 0; color: var(--white-beige); font-size: 1.5rem; }
+        .champion-info span { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; }
+        .author-info { text-align: right; color: #8b979f; font-size: 0.85rem; }
+        .author-info strong { color: var(--cyan); }
+
+        .build-title { font-size: 1.2rem; margin: 0 0 15px 0; color: var(--white-beige); }
+
+        .data-section { margin-bottom: 15px; }
+        .data-title { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+        
+        .item-list, .rune-list { display: flex; gap: 10px; flex-wrap: wrap; }
+        .data-badge {
+            background: var(--bg-deep); border: 1px solid #1e282d; padding: 5px 10px; font-size: 0.85rem;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1>Flux des Builds Récents</h1>
+        <p>Les dernières stratégies créées par la communauté.</p>
+    </div>
+
+    <div class="build-grid">
+        {% for build in builds %}
+            <div class="mcd-card">
+                <div class="card-header">
+                    <div class="champion-info">
+                        <h2>{{ build.Personnage.NomPersonnage }}</h2>
+                        <span>{{ build.Personnage.Titre }}</span>
+                    </div>
+                    <div class="author-info">
+                        Créé par<br>
+                        <strong>{{ build.Client.Identifiant }}</strong>
+                    </div>
+                </div>
+
+                <h3 class="build-title">{{ build.NomBuild }}</h3>
+
+                <div class="data-section">
+                    <span class="data-title">Objets Clés</span>
+                    <div class="item-list">
+                        {% for item in build.Items %}
+                            <div class="data-badge">{{ item.NomItem }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="data-section">
+                    <span class="data-title">Arbres de Runes</span>
+                    <div class="rune-list">
+                        {% for rune in build.Runes %}
+                            <div class="data-badge" style="border-color: var(--cyan);">
+                                {{ rune.NomArbre }} ({{ rune.Type }})
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun build disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

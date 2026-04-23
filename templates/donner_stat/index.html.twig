@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}DonnerStat index{% endblock %}
+
+{% block body %}
+    <h1>DonnerStat index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Valeur</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for donner_stat in donner_stats %}
+            <tr>
+                <td>{{ donner_stat.id }}</td>
+                <td>{{ donner_stat.Valeur }}</td>
+                <td>
+                    <a href="{{ path('app_donner_stat_show', {'id': donner_stat.id}) }}">show</a>
+                    <a href="{{ path('app_donner_stat_edit', {'id': donner_stat.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_donner_stat_new') }}">Create new</a>
+{% endblock %}

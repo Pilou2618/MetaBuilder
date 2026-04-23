@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Rune{% endblock %}
+
+{% block body %}
+    <h1>Create new Rune</h1>
+
+    {{ include('rune/_form.html.twig') }}
+
+    <a href="{{ path('app_rune_index') }}">back to list</a>
+{% endblock %}

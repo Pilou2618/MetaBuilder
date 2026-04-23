@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New SetRune{% endblock %}
+
+{% block body %}
+    <h1>Create new SetRune</h1>
+
+    {{ include('set_rune/_form.html.twig') }}
+
+    <a href="{{ path('app_set_rune_index') }}">back to list</a>
+{% endblock %}

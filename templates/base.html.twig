@@ -1,24 +1,100 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Meta-Builder{% endblock %}</title>
+    {% block stylesheets %}
+    <style>
+        :root {
+            /* Palette Haute Visibilité / Hextech */
+            --bg-deep: #010a13;
+            --bg-hextech: rgba(10, 20, 40, 0.9);
+            --bg-card: #0a1428;
+            --gold: #c8aa6e;
+            --cyan: #0ac8b9;
+            --white-beige: #f0e6d2;
+            --border-glow: rgba(200, 170, 110, 0.3);
+        }
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        body, html {
+            height: 100%; margin: 0;
+            background-color: var(--bg-deep);
+            color: var(--white-beige);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow: hidden; /* Garde la structure fixe, seul le contenu défilera */
+        }
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+        /* La Grille Globale */
+        .app-layout {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            grid-template-rows: 70px 1fr;
+            height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            grid-column: 1 / 3;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 30px;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--gold);
+        }
+        .logo { color: var(--gold); font-size: 1.5rem; font-weight: bold; text-transform: uppercase; }
+        
+        .user-actions a {
+            color: var(--cyan); text-decoration: none; font-weight: bold; margin-left: 15px; border: 1px solid var(--cyan); padding: 8px 15px;
+        }
+        .user-actions a:hover { background: var(--cyan); color: var(--bg-deep); }
+
+        /* SIDEBAR (Menu Principal) */
+        nav.sidebar {
+            grid-row: 2;
+            background: var(--bg-card);
+            border-right: 1px solid var(--gold);
+            display: flex; flex-direction: column; align-items: center; padding-top: 30px; gap: 30px;
+        }
+        .nav-item {
+            color: var(--gold); text-decoration: none; writing-mode: vertical-rl; transform: rotate(180deg);
+            letter-spacing: 2px; text-transform: uppercase; font-weight: bold; transition: 0.3s;
+        }
+        .nav-item:hover { color: var(--cyan); }
+
+        /* CONTENEUR PRINCIPAL */
+        .main-content {
+            grid-row: 2; grid-column: 2;
+            overflow-y: auto; /* Permet le scroll uniquement ici */
+            padding: 30px;
+            background: radial-gradient(circle at top, #051923 0%, #010a13 100%);
+        }
+    </style>
+    {% endblock %}
+</head>
+<body>
+    <div class="app-layout">
+        <header>
+            <div class="logo">Meta-Builder</div>
+            <div class="user-actions">
+                {% if app.user %}
+                    <span style="color: var(--gold); margin-right: 15px;">{{ app.user.identifiant }}</span>
+                    <a href="{{ path('app_gerer') }}">Mes Builds</a>
+                {% else %}
+                    <a href="/login">Connexion</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <a href="/" class="nav-item" style="color: var(--cyan);">Accueil</a>
+            <a href="/champions" class="nav-item">Champions</a>
+            <a href="/items" class="nav-item">Objets</a>
+            <a href="/runes" class="nav-item">Runes</a>
+        </nav>
+
+        <main class="main-content">
+            {# C'est ici que les autres pages s'injecteront #}
+            {% block body %}{% endblock %}
+        </main>
+    </div>
+</body>
 </html>

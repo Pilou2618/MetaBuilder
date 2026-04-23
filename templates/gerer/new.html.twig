@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Gerer{% endblock %}
+
+{% block body %}
+    <h1>Create new Gerer</h1>
+
+    {{ include('gerer/_form.html.twig') }}
+
+    <a href="{{ path('app_gerer_index') }}">back to list</a>
+{% endblock %}

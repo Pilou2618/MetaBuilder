@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New ArbreRune{% endblock %}
+
+{% block body %}
+    <h1>Create new ArbreRune</h1>
+
+    {{ include('arbre_rune/_form.html.twig') }}
+
+    <a href="{{ path('app_arbre_rune_index') }}">back to list</a>
+{% endblock %}

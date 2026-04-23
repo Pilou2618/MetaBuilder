@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PossedeStatBase index{% endblock %}
+
+{% block body %}
+    <h1>PossedeStatBase index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>ValeurBase</th>
+                <th>CroissanceParNiveau</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for possede_stat_base in possede_stat_bases %}
+            <tr>
+                <td>{{ possede_stat_base.id }}</td>
+                <td>{{ possede_stat_base.ValeurBase }}</td>
+                <td>{{ possede_stat_base.CroissanceParNiveau }}</td>
+                <td>
+                    <a href="{{ path('app_possede_stat_base_show', {'id': possede_stat_base.id}) }}">show</a>
+                    <a href="{{ path('app_possede_stat_base_edit', {'id': possede_stat_base.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_possede_stat_base_new') }}">Create new</a>
+{% endblock %}

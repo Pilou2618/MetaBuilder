@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gerer{% endblock %}
+
+{% block body %}
+    <h1>Gerer</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ gerer.id }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_gerer_index') }}">back to list</a>
+
+    <a href="{{ path('app_gerer_edit', {'id': gerer.id}) }}">edit</a>
+
+    {{ include('gerer/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ArbreRune index{% endblock %}
+
+{% block body %}
+    <h1>ArbreRune index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>NomArbre</th>
+                <th>LienImage</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for arbre_rune in arbre_runes %}
+            <tr>
+                <td>{{ arbre_rune.id }}</td>
+                <td>{{ arbre_rune.NomArbre }}</td>
+                <td>{{ arbre_rune.LienImage }}</td>
+                <td>
+                    <a href="{{ path('app_arbre_rune_show', {'id': arbre_rune.id}) }}">show</a>
+                    <a href="{{ path('app_arbre_rune_edit', {'id': arbre_rune.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_arbre_rune_new') }}">Create new</a>
+{% endblock %}

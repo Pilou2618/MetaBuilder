@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit DonnerStat{% endblock %}
+
+{% block body %}
+    <h1>Edit DonnerStat</h1>
+
+    {{ include('donner_stat/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_donner_stat_index') }}">back to list</a>
+
+    {{ include('donner_stat/_delete_form.html.twig') }}
+{% endblock %}

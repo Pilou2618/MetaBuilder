@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Appartient{% endblock %}
+
+{% block body %}
+    <h1>Appartient</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ appartient.id }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_appartient_index') }}">back to list</a>
+
+    <a href="{{ path('app_appartient_edit', {'id': appartient.id}) }}">edit</a>
+
+    {{ include('appartient/_delete_form.html.twig') }}
+{% endblock %}

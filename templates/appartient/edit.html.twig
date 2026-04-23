@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Appartient{% endblock %}
+
+{% block body %}
+    <h1>Edit Appartient</h1>
+
+    {{ include('appartient/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_appartient_index') }}">back to list</a>
+
+    {{ include('appartient/_delete_form.html.twig') }}
+{% endblock %}

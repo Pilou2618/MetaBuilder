@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rune{% endblock %}
+
+{% block body %}
+    <h1>Rune</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ rune.id }}</td>
+            </tr>
+            <tr>
+                <th>NomRune</th>
+                <td>{{ rune.NomRune }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ rune.Description }}</td>
+            </tr>
+            <tr>
+                <th>LineImage</th>
+                <td>{{ rune.LineImage }}</td>
+            </tr>
+            <tr>
+                <th>Palier</th>
+                <td>{{ rune.Palier }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_rune_index') }}">back to list</a>
+
+    <a href="{{ path('app_rune_edit', {'id': rune.id}) }}">edit</a>
+
+    {{ include('rune/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SetRune index{% endblock %}
+
+{% block body %}
+    <h1>SetRune index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>NbArbre</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for set_rune in set_runes %}
+            <tr>
+                <td>{{ set_rune.id }}</td>
+                <td>{{ set_rune.NbArbre }}</td>
+                <td>
+                    <a href="{{ path('app_set_rune_show', {'id': set_rune.id}) }}">show</a>
+                    <a href="{{ path('app_set_rune_edit', {'id': set_rune.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_set_rune_new') }}">Create new</a>
+{% endblock %}

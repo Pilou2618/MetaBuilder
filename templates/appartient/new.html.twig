@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Appartient{% endblock %}
+
+{% block body %}
+    <h1>Create new Appartient</h1>
+
+    {{ include('appartient/_form.html.twig') }}
+
+    <a href="{{ path('app_appartient_index') }}">back to list</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Rune{% endblock %}
+
+{% block body %}
+    <h1>Edit Rune</h1>
+
+    {{ include('rune/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_rune_index') }}">back to list</a>
+
+    {{ include('rune/_delete_form.html.twig') }}
+{% endblock %}

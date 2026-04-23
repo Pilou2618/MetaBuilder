@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rune index{% endblock %}
+
+{% block body %}
+    <h1>Rune index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>NomRune</th>
+                <th>Description</th>
+                <th>LineImage</th>
+                <th>Palier</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for rune in runes %}
+            <tr>
+                <td>{{ rune.id }}</td>
+                <td>{{ rune.NomRune }}</td>
+                <td>{{ rune.Description }}</td>
+                <td>{{ rune.LineImage }}</td>
+                <td>{{ rune.Palier }}</td>
+                <td>
+                    <a href="{{ path('app_rune_show', {'id': rune.id}) }}">show</a>
+                    <a href="{{ path('app_rune_edit', {'id': rune.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_rune_new') }}">Create new</a>
+{% endblock %}
